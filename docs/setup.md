@@ -75,9 +75,10 @@ sudo ufw enable
 
 Reload the Firewall:
 
+```bash
 sudo ufw reload
 sudo ufw status
-
+```
 
 ## 5. Start Keepalived
 
