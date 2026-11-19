@@ -53,19 +53,17 @@ Change the interface, VIP and VRRP password. Use the same VRRP password on both 
 Node 1:
 
 ```bash
-sudo ufw insert 1 deny in on eth0 to 192.168.178.53
-sudo ufw insert 1 allow in on eth0 to 192.168.178.53 port 53 proto tcp
-sudo ufw insert 1 allow in on eth0 to 192.168.178.53 port 53 proto udp
-sudo ufw insert 1 allow in on eth0 from 192.168.178.11 proto 112
+sudo ufw allow from 192.168.178.10 proto 112
+sudo ufw allow to 192.168.178.53 port 53 proto tcp
+sudo ufw allow to 192.168.178.53 port 53 proto udp
 ```
 
 Node 2:
 
 ```bash
-sudo ufw insert 1 deny in on eth0 to 192.168.178.53
-sudo ufw insert 1 allow in on eth0 to 192.168.178.53 port 53 proto tcp
-sudo ufw insert 1 allow in on eth0 to 192.168.178.53 port 53 proto udp
-sudo ufw insert 1 allow in on eth0 from 192.168.178.10 proto 112
+sudo ufw allow from 192.168.178.11 proto 112
+sudo ufw allow to 192.168.178.53 port 53 proto tcp
+sudo ufw allow to 192.168.178.53 port 53 proto udp
 ```
 
 If UFW is not enabled yet, allow SSH before enabling it:
@@ -74,6 +72,12 @@ If UFW is not enabled yet, allow SSH before enabling it:
 sudo ufw allow OpenSSH
 sudo ufw enable
 ```
+
+Reload the Firewall:
+
+sudo ufw reload
+sudo ufw status
+
 
 ## 5. Start Keepalived
 
