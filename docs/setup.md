@@ -53,7 +53,7 @@ Change the interface, VIP and VRRP password. Use the same VRRP password on both 
 Node 1:
 
 ```bash
-sudo ufw allow from 192.168.178.10 proto 112
+sudo ufw allow from 192.168.178.11 proto vrrp
 sudo ufw allow to 192.168.178.53 port 53 proto tcp
 sudo ufw allow to 192.168.178.53 port 53 proto udp
 ```
@@ -61,7 +61,7 @@ sudo ufw allow to 192.168.178.53 port 53 proto udp
 Node 2:
 
 ```bash
-sudo ufw allow from 192.168.178.11 proto 112
+sudo ufw allow from 192.168.178.10 proto vrrp
 sudo ufw allow to 192.168.178.53 port 53 proto tcp
 sudo ufw allow to 192.168.178.53 port 53 proto udp
 ```
