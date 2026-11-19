@@ -1,23 +1,12 @@
-# Keepalived configuration for Pi-hole Node 2
-#
-# Copy to:
-#   /etc/keepalived/keepalived.conf
-#
-# Replace:
-#   eth0                 with your real network interface
-#   192.168.178.53/24    with your shared DNS VIP
-#   51                   with the same VRRP router ID as Node 1
-
 global_defs {
     router_id PIHOLE_NODE_2
     enable_script_security
     script_user root
 }
 
-vrrp_script check_pihole_dns {
-    script "/usr/local/sbin/pihole-dns-health-check.sh"
+vrrp_script check_pihole {
+    script "/usr/local/sbin/pihole-health-check.sh"
     interval 5
-    timeout 3
     fall 2
     rise 2
 }
@@ -31,7 +20,7 @@ vrrp_instance PIHOLE_DNS {
 
     authentication {
         auth_type PASS
-        auth_pass ChangeThisVRRPKey
+        auth_pass Change8X
     }
 
     virtual_ipaddress {
@@ -39,6 +28,6 @@ vrrp_instance PIHOLE_DNS {
     }
 
     track_script {
-        check_pihole_dns
+        check_pihole
     }
 }
